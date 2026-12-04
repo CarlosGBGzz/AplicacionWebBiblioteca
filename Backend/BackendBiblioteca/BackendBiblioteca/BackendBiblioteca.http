@@ -1,0 +1,6 @@
+@BackendBiblioteca_HostAddress = http://localhost:5077
+
+GET {{BackendBiblioteca_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
