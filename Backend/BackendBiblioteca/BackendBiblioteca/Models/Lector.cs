@@ -51,7 +51,11 @@
         {
             if (!Activo)
             {
-                throw new InvalidOperationException("El Lectore ya esta Inactivo");
+                throw new InvalidOperationException("El Lector ya esta Inactivo");
+            }
+            if (TienePrestamosPendientes())
+            {
+                throw new InvalidOperationException("El Lector tiene prestamos, No puede ser Inhabilitado");
             }
 
             Activo = false;
@@ -59,6 +63,10 @@
 
         public void CambiarNombre(string nombre)
         {
+            if (!Activo)
+            {
+                throw new InvalidOperationException("El lector esta Inhabilitado");
+            }
             if (string.IsNullOrWhiteSpace(nombre))
             {
                 throw new ArgumentException("El nombre no puede ser null", nameof(nombre));
@@ -73,6 +81,10 @@
 
         public void CambiarCorreo(string? correo)
         {
+            if (!Activo)
+            {
+                throw new InvalidOperationException("El lector esta Inhabilitado");
+            }
             if (!string.IsNullOrWhiteSpace(correo) && correo.Length > 200)
             {
                 throw new ArgumentOutOfRangeException(nameof(correo), "El correo es muy largo");
@@ -90,6 +102,10 @@
             if (ObtenerPrestamosPendientes() > limitePrestamos)
             {
                 throw new InvalidOperationException("El lector cuenta con una cantidad mayor de prestamos pendientes");
+            }
+            if (!Activo)
+            {
+                throw new InvalidOperationException("El lector esta Inhabilitado");
             }
 
             LimitePrestamos = limitePrestamos;
