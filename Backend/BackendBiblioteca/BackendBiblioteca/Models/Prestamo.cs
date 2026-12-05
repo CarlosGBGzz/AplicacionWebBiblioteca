@@ -10,5 +10,60 @@
         public DateTime? FechaDevolucion { get; private set; }
         public Libro? Libro { get; private set; }
         public Lector? Lector { get; private set; }
+
+        public Prestamo() { }
+
+        public Prestamo(int libroId,int lectorId, DateTime fechaLimiteDevolucion) {
+
+            if (libroId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(libroId), "Id del libro no valido");
+            }
+
+
+            if (lectorId <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(lectorId), "Id del Lector no valido");
+            }
+
+            if (fechaLimiteDevolucion < DateTime.Today)
+            {
+                throw new ArgumentOutOfRangeException(nameof(fechaLimiteDevolucion), "La fecha de limite de devolucion no puede ser anterior a el dia actual");
+            }
+
+            LibroId = libroId;
+            LectorId = lectorId;
+            FechaPrestamo = DateTime.Now;
+            FechaLimiteDevolucion = fechaLimiteDevolucion;
+        }
+
+        public void CompletarDevolucion()
+        {
+            if (FechaDevolucion is not null)
+            {
+                throw new InvalidOperationException("El prestamo ya se devolvio");
+            }
+            FechaDevolucion = DateTime.Now;
+        }
+
+        public bool DevolucionEcha()
+        {
+            if (FechaDevolucion is null)
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        public bool EstaVencido()
+        {
+            if (FechaLimiteDevolucion < DateTime.Today)
+            {
+                return true;
+            }
+
+            return false;
+        }
     }
 }
