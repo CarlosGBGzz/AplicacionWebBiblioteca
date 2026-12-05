@@ -99,7 +99,7 @@
             {
                 throw new InvalidOperationException("Limite no valido");
             }
-            if (ObtenerPrestamosPendientes() > limitePrestamos)
+            if (ObtenerCantidadPrestamosPendientes() > limitePrestamos)
             {
                 throw new InvalidOperationException("El lector cuenta con una cantidad mayor de prestamos pendientes");
             }
@@ -110,14 +110,14 @@
 
             LimitePrestamos = limitePrestamos;
         }
-        public int ObtenerPrestamosPendientes()
+        public int ObtenerCantidadPrestamosPendientes()
         {
             int pendientes = Prestamos.Count(p => p.FechaDevolucion == null);
             return pendientes;
         }
         public bool TienePrestamosPendientes()
         {
-            return ObtenerPrestamosPendientes() > 0;
+            return ObtenerCantidadPrestamosPendientes() > 0;
         }
 
         public bool PuedeSolicitarPrestamo()
@@ -126,7 +126,7 @@
             {
                 return false;
             }
-            if (ObtenerPrestamosPendientes() >= LimitePrestamos )
+            if (ObtenerCantidadPrestamosPendientes() >= LimitePrestamos )
             {
                 return false;
             }

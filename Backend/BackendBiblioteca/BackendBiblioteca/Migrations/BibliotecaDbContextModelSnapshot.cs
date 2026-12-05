@@ -59,6 +59,9 @@ namespace BackendBiblioteca.Migrations
                     b.Property<bool>("Activo")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<int>("Anio")
+                        .HasColumnType("int");
+
                     b.Property<string>("Autor")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -69,9 +72,6 @@ namespace BackendBiblioteca.Migrations
                     b.Property<string>("Titulo")
                         .IsRequired()
                         .HasColumnType("longtext");
-
-                    b.Property<int>("anio")
-                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
