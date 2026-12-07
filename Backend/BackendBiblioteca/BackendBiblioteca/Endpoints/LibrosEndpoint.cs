@@ -15,7 +15,7 @@ namespace BackendBiblioteca.Endpoints
             group.MapGet("/habilitados", ObtenerHabilitados);
             group.MapGet("/inhabilitados", ObtenerInhabilitados);
             group.MapGet("/{id:int}", ObtenerPorId);
-            group.MapGet("/{id:int}/prestamos", ObtenerPorIdConPrestamos);
+            group.MapGet("/{id:int}/prestamos", ObtenerPorIdConPrestamosPendientes);
 
             // Metodos Post
             group.MapPost("/", Agregar);
@@ -107,7 +107,7 @@ namespace BackendBiblioteca.Endpoints
             }
         }
 
-        public static async Task<IResult> ObtenerPorIdConPrestamos(LibroService servicio, int id)
+        public static async Task<IResult> ObtenerPorIdConPrestamosPendientes(LibroService servicio, int id)
         {
             Libro? libro = await servicio.ObtenerPorIdConPrestamosAsync(id);
             if (libro == null)

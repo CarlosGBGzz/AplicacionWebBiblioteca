@@ -95,6 +95,10 @@
 
         public void CambiarLimitePrestamos(int limitePrestamos)
         {
+            if (!Activo)
+            {
+                throw new InvalidOperationException("El lector esta Inhabilitado");
+            }
             if (limitePrestamos <= 0)
             {
                 throw new InvalidOperationException("Limite no valido");
@@ -102,10 +106,6 @@
             if (ObtenerCantidadPrestamosPendientes() > limitePrestamos)
             {
                 throw new InvalidOperationException("El lector cuenta con una cantidad mayor de prestamos pendientes");
-            }
-            if (!Activo)
-            {
-                throw new InvalidOperationException("El lector esta Inhabilitado");
             }
 
             LimitePrestamos = limitePrestamos;

@@ -1,42 +1,228 @@
-@BackendBiblioteca_HostAddress = http://localhost:10000
+@baseUrl = http://localhost:10000
+@libroId = 1
+@lectorId = 1
+@prestamoId = 1
 
-### Agregar Libro
+### ===== LIBROS =====
 
-POST {{BackendBiblioteca_HostAddress}}/api/libros
+### Crear libro
+POST {{baseUrl}}/api/libros
 Content-Type: application/json
 
 {
-    "titulo": "Cien años de soledad",
-    "autor": "Gabriel García Márquez",
-    "anio": 1967,
-    "ejemplares": 36
+  "titulo": "Cien años de soledad",
+  "autor": "Gabriel García Márquez",
+  "anio": 1967,
+  "ejemplares": 2
 }
 
-### Obtener Libros
-GET {{BackendBiblioteca_HostAddress}}/api/libros
-
-### Obtener Libro por ID
-GET {{BackendBiblioteca_HostAddress}}/api/libros/2
-
-### Obtener Libro por ID con Prestamos
-GET {{BackendBiblioteca_HostAddress}}/api/libros/2/prestamos
-
-### Obtener Habilitados
-GET {{BackendBiblioteca_HostAddress}}/api/libros/habilitados
-
-### Obtener Inhabilitados
-GET {{BackendBiblioteca_HostAddress}}/api/libros/inhabilitados
-
-### Habilitar un libro
-PUT {{BackendBiblioteca_HostAddress}}/api/libros/2/habilitar
-
-### Inhabilitar un libro
-PUT {{BackendBiblioteca_HostAddress}}/api/libros/2/inhabilitar
-
-### Modificar la cantidad de ejemplares
-PUT {{BackendBiblioteca_HostAddress}}/api/libros/1/ejemplares
+### Crear libro con 1 ejemplar
+POST {{baseUrl}}/api/libros
 Content-Type: application/json
 
 {
-    "ejemplares": 25
+  "titulo": "El principito",
+  "autor": "Antoine de Saint-Exupéry",
+  "anio": 1943,
+  "ejemplares": 1
 }
+
+### Crear libro con título vacío (400)
+POST {{baseUrl}}/api/libros
+Content-Type: application/json
+
+{
+  "titulo": "",
+  "autor": "Anónimo",
+  "anio": 2000,
+  "ejemplares": 1
+}
+
+### Listar todos los libros
+GET {{baseUrl}}/api/libros
+
+### Listar libros habilitados
+GET {{baseUrl}}/api/libros/habilitados
+
+### Listar libros inhabilitados
+GET {{baseUrl}}/api/libros/inhabilitados
+
+### Obtener libro por id
+GET {{baseUrl}}/api/libros/{{libroId}}
+
+### Obtener libro inexistente (404)
+GET {{baseUrl}}/api/libros/9999
+
+### Obtener libro con préstamos pendientes
+GET {{baseUrl}}/api/libros/{{libroId}}/prestamos
+
+### Cambiar ejemplares (200)
+PUT {{baseUrl}}/api/libros/{{libroId}}/ejemplares
+Content-Type: application/json
+
+{
+  "NuevaCantidad": 3
+}
+
+### Cambiar ejemplares a un valor negativo (400)
+PUT {{baseUrl}}/api/libros/{{libroId}}/ejemplares
+Content-Type: application/json
+
+{
+  "NuevaCantidad": -1
+}
+
+### Cambiar ejemplares de libro inexistente (404)
+PUT {{baseUrl}}/api/libros/9999/ejemplares
+Content-Type: application/json
+
+{
+  "NuevaCantidad": 2
+}
+
+### Inhabilitar libro (204, o 409 si tiene préstamos pendientes)
+PUT {{baseUrl}}/api/libros/{{libroId}}/inhabilitar
+
+### Habilitar libro (204, o 409 si ya está activo)
+PUT {{baseUrl}}/api/libros/{{libroId}}/habilitar
+
+
+### ===== LECTORES =====
+
+### Crear lector
+POST {{baseUrl}}/api/lectores
+Content-Type: application/json
+
+{
+  "nombre": "Ana Pérez",
+  "correo": "ana@correo.com",
+  "limitePrestamos": 3
+}
+
+### Crear lector sin correo ni límite
+POST {{baseUrl}}/api/lectores
+Content-Type: application/json
+
+{
+  "nombre": "Luis Gómez"
+}
+
+### Crear lector con nombre vacío (400)
+POST {{baseUrl}}/api/lectores
+Content-Type: application/json
+
+{
+  "nombre": ""
+}
+
+### Listar todos los lectores
+GET {{baseUrl}}/api/lectores
+
+### Listar lectores habilitados
+GET {{baseUrl}}/api/lectores/habilitados
+
+### Listar lectores inhabilitados
+GET {{baseUrl}}/api/lectores/inhabilitados
+
+### Obtener lector por id
+GET {{baseUrl}}/api/lectores/{{lectorId}}
+
+### Obtener lector inexistente (404)
+GET {{baseUrl}}/api/lectores/9999
+
+### Obtener lector con préstamos pendientes
+GET {{baseUrl}}/api/lectores/{{lectorId}}/prestamos
+
+### Cambiar límite de préstamos
+PUT {{baseUrl}}/api/lectores/{{lectorId}}/limite
+Content-Type: application/json
+
+{
+  "NuevoLimite": 4
+}
+
+### Cambiar nombre
+PUT {{baseUrl}}/api/lectores/{{lectorId}}/nombre
+Content-Type: application/json
+
+{
+  "NuevoNombre": "Ana María Pérez"
+}
+
+### Cambiar correo
+PUT {{baseUrl}}/api/lectores/{{lectorId}}/correo
+Content-Type: application/json
+
+{
+  "NuevoCorreo": "ana.nueva@correo.com"
+}
+
+### Inhabilitar lector (204, o 409 si tiene préstamos pendientes)
+PUT {{baseUrl}}/api/lectores/{{lectorId}}/inhabilitar
+
+### Habilitar lector (204, o 409 si ya está activo)
+PUT {{baseUrl}}/api/lectores/{{lectorId}}/habilitar
+
+
+### ===== PRÉSTAMOS =====
+
+### Crear préstamo (201)
+POST {{baseUrl}}/api/prestamos
+Content-Type: application/json
+
+{
+  "libroId": {{libroId}},
+  "lectorId": {{lectorId}},
+  "fechaLimiteDevolucion": "2026-12-31T00:00:00"
+}
+
+### Crear préstamo con lector inexistente (404)
+POST {{baseUrl}}/api/prestamos
+Content-Type: application/json
+
+{
+  "libroId": {{libroId}},
+  "lectorId": 9999,
+  "fechaLimiteDevolucion": "2026-12-31T00:00:00"
+}
+
+### Crear préstamo con libro inexistente (404)
+POST {{baseUrl}}/api/prestamos
+Content-Type: application/json
+
+{
+  "libroId": 9999,
+  "lectorId": {{lectorId}},
+  "fechaLimiteDevolucion": "2026-12-31T00:00:00"
+}
+
+### Crear préstamo con fecha pasada (400)
+POST {{baseUrl}}/api/prestamos
+Content-Type: application/json
+
+{
+  "libroId": {{libroId}},
+  "lectorId": {{lectorId}},
+  "fechaLimiteDevolucion": "2020-01-01T00:00:00"
+}
+
+### Listar todos los préstamos
+GET {{baseUrl}}/api/prestamos
+
+### Listar préstamos pendientes
+GET {{baseUrl}}/api/prestamos/pendientes
+
+### Obtener préstamo por id
+GET {{baseUrl}}/api/prestamos/{{prestamoId}}
+
+### Obtener préstamo inexistente (404)
+GET {{baseUrl}}/api/prestamos/9999
+
+### Devolver préstamo (204)
+PUT {{baseUrl}}/api/prestamos/{{prestamoId}}/devolver
+
+### Devolver préstamo ya devuelto (409)
+PUT {{baseUrl}}/api/prestamos/{{prestamoId}}/devolver
+
+### Devolver préstamo inexistente (404)
+PUT {{baseUrl}}/api/prestamos/9999/devolver
