@@ -23,26 +23,26 @@ namespace BackendBiblioteca.Endpoints
             // Metodos Put
             group.MapPut("/{id:int}/inhabilitar", Inhabilitar);
             group.MapPut("/{id:int}/habilitar", Habilitar);
-            group.MapPut("/{id:int}/ejemplares/{nuevaCantidad:int}", CambiarEjemplares);
+            group.MapPut("/{id:int}/ejemplares", CambiarEjemplares);
         }
 
         public static async Task<IResult> ObtenerTodos(LibroService service)
         {
             var libros = await service.ObtenerTodosAsync();
 
-            return Results.Ok(libros);
+            return Results.Ok(libros.Select(l => service.ConvertirARespuestaLibro(l)).ToList());
         }
 
         public static async Task<IResult> ObtenerHabilitados(LibroService service)
         {
             var libros = await service.ObtenerHabilitadosAsync();
-            return Results.Ok(libros);
+            return Results.Ok(libros.Select(l => service.ConvertirARespuestaLibro(l)).ToList());
         }
 
         public static async Task<IResult> ObtenerInhabilitados(LibroService service)
         {
             var libros = await service.ObtenerInhabilitadosAsync();
-            return Results.Ok(libros);
+            return Results.Ok(libros.Select(l => service.ConvertirARespuestaLibro(l)).ToList());
         }
 
         public static async Task<IResult> ObtenerPorId(LibroService servicio, int id)
@@ -53,7 +53,7 @@ namespace BackendBiblioteca.Endpoints
                 return Results.NotFound();
             }
 
-            return Results.Ok(libro);
+            return Results.Ok(servicio.ConvertirARespuestaLibro(libro));
         }
 
         public static async Task<IResult> Inhabilitar(LibroService servicio, int id)
@@ -115,10 +115,10 @@ namespace BackendBiblioteca.Endpoints
                 return Results.NotFound();
             }
 
-            return Results.Ok(libro);
+            return Results.Ok(servicio.ConvertirARespuestaLibroDetalle(libro));
         }
 
-        public static async Task<IResult> CambiarEjemplares(LibroService servicio, int id, int nuevaCantidad)
+        public static async Task<IResult> CambiarEjemplares(LibroService servicio, int id, CambiarEjemplaresLibroDTO dto)
         {
             Libro? libro = await servicio.ObtenerPorIdConPrestamosAsync(id);
             if (libro == null)
@@ -128,9 +128,9 @@ namespace BackendBiblioteca.Endpoints
 
             try
             {
-                libro.CambiarEjemplares(nuevaCantidad);
+                libro.CambiarEjemplares(dto.Ejemplares);
                 await servicio.GuardarCambiosAsync();
-                return Results.Ok(libro);
+                return Results.Ok(servicio.ConvertirARespuestaLibro(libro));
             }
             catch (ArgumentException ex)
             {

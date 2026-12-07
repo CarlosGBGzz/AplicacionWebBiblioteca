@@ -1,4 +1,5 @@
 ﻿using BackendBiblioteca.Data;
+using BackendBiblioteca.DTOs.LibroDTO;
 using BackendBiblioteca.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -81,6 +82,32 @@ namespace BackendBiblioteca.Services
             libro.Habilitar();
             await _BibliotecaDbContext.SaveChangesAsync();
             return true;
+        }
+
+        public LibroRespuestaDTO ConvertirARespuestaLibro(Libro libro)
+        {
+            return new LibroRespuestaDTO(
+                libro.Id,
+                libro.Titulo,
+                libro.Autor,
+                libro.Anio,
+                libro.ObtenerCantidadEjemplaresDisponibles(),
+                libro.Activo
+                );
+        }
+
+        public LibroConDetalleRespuestaDTO ConvertirARespuestaLibroDetalle(Libro libroDetalle)
+        {
+            return new LibroConDetalleRespuestaDTO(
+                libroDetalle.Id,
+                libroDetalle.Titulo,
+                libroDetalle.Autor,
+                libroDetalle.Anio,
+                libroDetalle.Ejemplares,
+                libroDetalle.ObtenerCantidadEjemplaresDisponibles(),
+                libroDetalle.Activo,
+                libroDetalle.Prestamos
+                );
         }
     }
 }

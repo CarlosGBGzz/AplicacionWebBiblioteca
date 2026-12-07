@@ -34,4 +34,9 @@ PUT {{BackendBiblioteca_HostAddress}}/api/libros/2/habilitar
 PUT {{BackendBiblioteca_HostAddress}}/api/libros/2/inhabilitar
 
 ### Modificar la cantidad de ejemplares
-PUT {{BackendBiblioteca_HostAddress}}/api/libros/1/ejemplares/43
+PUT {{BackendBiblioteca_HostAddress}}/api/libros/1/ejemplares
+Content-Type: application/json
+
+{
+    "ejemplares": 25
+}
