@@ -1,6 +1,34 @@
-@BackendBiblioteca_HostAddress = http://localhost:5077
+@BackendBiblioteca_HostAddress = http://localhost:10000
 
-GET {{BackendBiblioteca_HostAddress}}/weatherforecast/
-Accept: application/json
+### Agregar Libro
 
-###
+POST {{BackendBiblioteca_HostAddress}}/api/libros
+Content-Type: application/json
+
+{
+    "titulo": "Cien años de soledad",
+    "autor": "Gabriel García Márquez",
+    "anio": 1967,
+    "ejemplares": 36
+}
+
+### Obtener Libros
+
+GET {{BackendBiblioteca_HostAddress}}/api/libros
+
+### Obtener Libro por ID
+
+GET {{BackendBiblioteca_HostAddress}}/api/libros/2
+
+### Obtener Habilitados
+
+GET {{BackendBiblioteca_HostAddress}}/api/libros/habilitados
+
+### Obtener Inhabilitados
+GET {{BackendBiblioteca_HostAddress}}/api/libros/inhabilitados
+
+### Habilitar un libro
+PUT {{BackendBiblioteca_HostAddress}}/api/libros/2/habilitar
+
+### Inhabilitar un libro
+PUT {{BackendBiblioteca_HostAddress}}/api/libros/2/inhabilitar

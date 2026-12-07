@@ -1,5 +1,7 @@
 using BackendBiblioteca.Data;
 using Microsoft.EntityFrameworkCore;
+using BackendBiblioteca.Endpoints;
+using BackendBiblioteca.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +19,7 @@ if (string.IsNullOrWhiteSpace(conectionString))
 }
 
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<LibroService>();
 builder.Services.AddDbContext<BibliotecaDbContext>(options =>
 {
     options.UseMySql(
@@ -34,7 +37,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-
+app.MapLibrosEndpoints();
 
 app.MapGet("/api/", () =>
 {
