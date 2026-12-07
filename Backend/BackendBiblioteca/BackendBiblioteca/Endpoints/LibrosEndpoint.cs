@@ -15,6 +15,7 @@ namespace BackendBiblioteca.Endpoints
             group.MapGet("/habilitados", ObtenerHabilitados);
             group.MapGet("/inhabilitados", ObtenerInhabilitados);
             group.MapGet("/{id:int}", ObtenerPorId);
+            group.MapGet("/{id:int}/prestamos", ObtenerPorIdConPrestamos);
 
             // Metodos Post
             group.MapPost("/", Agregar);
@@ -22,6 +23,7 @@ namespace BackendBiblioteca.Endpoints
             // Metodos Put
             group.MapPut("/{id:int}/inhabilitar", Inhabilitar);
             group.MapPut("/{id:int}/habilitar", Habilitar);
+            group.MapPut("/{id:int}/ejemplares/{nuevaCantidad:int}", CambiarEjemplares);
         }
 
         public static async Task<IResult> ObtenerTodos(LibroService service)
@@ -97,7 +99,7 @@ namespace BackendBiblioteca.Endpoints
             {
                 Libro libro = new(dto.Titulo, dto.Autor, dto.Anio, dto.Ejemplares);
                 await servicio.AgregarAsync(libro);
-                return Results.Ok(libro);
+                return Results.Created($"/api/libros{libro.Id}", libro);
             }
             catch(ArgumentException ex)
             {
@@ -105,6 +107,39 @@ namespace BackendBiblioteca.Endpoints
             }
         }
 
-        
+        public static async Task<IResult> ObtenerPorIdConPrestamos(LibroService servicio, int id)
+        {
+            Libro? libro = await servicio.ObtenerPorIdConPrestamosAsync(id);
+            if (libro == null)
+            {
+                return Results.NotFound();
+            }
+
+            return Results.Ok(libro);
+        }
+
+        public static async Task<IResult> CambiarEjemplares(LibroService servicio, int id, int nuevaCantidad)
+        {
+            Libro? libro = await servicio.ObtenerPorIdConPrestamosAsync(id);
+            if (libro == null)
+            {
+                return Results.NotFound();
+            }
+
+            try
+            {
+                libro.CambiarEjemplares(nuevaCantidad);
+                await servicio.GuardarCambiosAsync();
+                return Results.Ok(libro);
+            }
+            catch (ArgumentException ex)
+            {
+                return Results.BadRequest(new { error = ex.Message });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Results.Conflict(new { error = ex.Message });
+            }
+        }
     }
 }

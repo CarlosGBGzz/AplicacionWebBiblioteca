@@ -23,6 +23,14 @@ namespace BackendBiblioteca.Services
             return await _BibliotecaDbContext.Libros.FindAsync(id);
         }
 
+        public async Task<Libro?> ObtenerPorIdConPrestamosAsync(int id)
+        {
+            return await _BibliotecaDbContext.Libros
+                .Include(l => l.Prestamos.Where(
+                    p => p.FechaDevolucion == null))
+                .FirstOrDefaultAsync(l => l.Id == id);
+        }
+
         public async Task<Libro> AgregarAsync(Libro libro)
         {
             if (libro == null)
@@ -51,16 +59,10 @@ namespace BackendBiblioteca.Services
 
         public async Task<bool> InhabilitarAsync(int id)
         {
-            Libro? libro = await ObtenerPorIdAsync(id);
+            Libro? libro = await ObtenerPorIdConPrestamosAsync(id);
             if (libro == null)
             {
                 return false;
-            }
-
-            int prestamosPendientes = await _BibliotecaDbContext.Prestamos.CountAsync(p => p.LibroId == id && p.FechaDevolucion == null);
-            if (prestamosPendientes != 0)
-            {
-                throw new InvalidOperationException("El libro que desea inhabilitar tiene prestamos pendientes");
             }
 
             libro.Inhabilitar();

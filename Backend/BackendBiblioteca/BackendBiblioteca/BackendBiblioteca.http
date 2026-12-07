@@ -13,15 +13,15 @@ Content-Type: application/json
 }
 
 ### Obtener Libros
-
 GET {{BackendBiblioteca_HostAddress}}/api/libros
 
 ### Obtener Libro por ID
-
 GET {{BackendBiblioteca_HostAddress}}/api/libros/2
 
-### Obtener Habilitados
+### Obtener Libro por ID con Prestamos
+GET {{BackendBiblioteca_HostAddress}}/api/libros/2/prestamos
 
+### Obtener Habilitados
 GET {{BackendBiblioteca_HostAddress}}/api/libros/habilitados
 
 ### Obtener Inhabilitados
@@ -32,3 +32,6 @@ PUT {{BackendBiblioteca_HostAddress}}/api/libros/2/habilitar
 
 ### Inhabilitar un libro
 PUT {{BackendBiblioteca_HostAddress}}/api/libros/2/inhabilitar
+
+### Modificar la cantidad de ejemplares
+PUT {{BackendBiblioteca_HostAddress}}/api/libros/1/ejemplares/43

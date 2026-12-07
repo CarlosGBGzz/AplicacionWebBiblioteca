@@ -82,6 +82,10 @@
             {
                 throw new InvalidOperationException("El Libro ya esta Inhabilitado");
             }
+            if (ObtenerCantidadPrestamosPendientes() != 0)
+            {
+                throw new InvalidOperationException("El libro tiene prestamos pendientes");
+            }
 
             Activo = false;
         }
@@ -103,7 +107,7 @@
             {
                 return false;
             }
-            if (ObtenerCantidadPrestamosPendientes() >= Ejemplares)
+            if (ObtenerCantidadEjemplaresDisponibles() <= 0)
             {
                 return false;
             }
