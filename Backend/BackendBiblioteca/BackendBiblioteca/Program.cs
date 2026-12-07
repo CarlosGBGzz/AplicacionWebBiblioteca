@@ -20,6 +20,7 @@ if (string.IsNullOrWhiteSpace(conectionString))
 
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<LibroService>();
+builder.Services.AddScoped<LectorService>();
 builder.Services.AddDbContext<BibliotecaDbContext>(options =>
 {
     options.UseMySql(

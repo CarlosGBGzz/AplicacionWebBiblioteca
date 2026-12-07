@@ -1,4 +1,6 @@
 ﻿using BackendBiblioteca.Data;
+using BackendBiblioteca.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace BackendBiblioteca.Services
 {
@@ -9,6 +11,117 @@ namespace BackendBiblioteca.Services
         public LectorService(BibliotecaDbContext dbContext)
         {
             _BibliotecaDbContext = dbContext;
+        }
+
+        public async Task<IReadOnlyList<Lector>> ObtenerTodosAsync()
+        {
+            return await _BibliotecaDbContext.Lectores.ToListAsync();
+        }
+
+        public async Task<IReadOnlyList<Lector>> ObtenerHabilitados()
+        {
+            return await _BibliotecaDbContext.Lectores
+                .Where(l => l.Activo)
+                .ToListAsync();
+        }
+
+        public async Task<IReadOnlyList<Lector>> ObtenerInhabilitados()
+        {
+            return await _BibliotecaDbContext.Lectores
+                .Where(l => !l.Activo)
+                .ToListAsync();
+        }
+
+        public async Task<Lector?> ObtenerPorIdAsync(int id)
+        {
+            return await _BibliotecaDbContext.Lectores.FindAsync(id);
+        }
+
+        public async Task<Lector?> ObtenerPorIdConPrestamosAsync(int id)
+        {
+            return await _BibliotecaDbContext.Lectores
+                .Include(l => l.Prestamos)
+                .FirstOrDefaultAsync(l => l.Id == id);
+        }
+
+        public async Task<Lector> AgregarLectorAsync(Lector lector)
+        {
+            if (lector == null)
+            {
+                throw new ArgumentNullException(nameof(lector), "El lector no puede ser nulo");
+            }
+
+            await _BibliotecaDbContext.Lectores.AddAsync(lector);
+            await _BibliotecaDbContext.SaveChangesAsync();
+            return lector;
+        }
+
+        public async Task<bool> HabilitarAsync(int id)
+        {
+            Lector? lector = await ObtenerPorIdAsync(id);
+            if (lector == null)
+            {
+                return false;
+            }
+
+            lector.Habilitar();
+            await _BibliotecaDbContext.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> InhabilitarAsyc(int id)
+        {
+            Lector? lector = await ObtenerPorIdConPrestamosAsync(id);
+            if (lector == null)
+            {
+                return false;
+            }
+
+            lector.InHabilitar();
+            await _BibliotecaDbContext.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<Lector> CambiarLimitePrestamosAsync(int id,int limitePrestamos)
+        {
+            Lector? lector = await ObtenerPorIdConPrestamosAsync(id);
+            if (lector == null)
+            {
+                throw new KeyNotFoundException("Lector no encontrado");
+            }
+
+            lector.CambiarLimitePrestamos(limitePrestamos);
+            await GuardarCambiosAsync();
+            return lector;
+        }
+
+        public async Task<Lector> CambiarNombreAsync(int id, string nombre)
+        {
+            Lector? lector = await ObtenerPorIdAsync(id);
+            if(lector == null)
+            {
+                throw new KeyNotFoundException("Lector no encontrado");
+            }
+
+            lector.CambiarNombre(nombre);
+            await GuardarCambiosAsync();
+            return lector;
+        }
+
+        public async Task<Lector> CambiarCorreoAsync(int id, string correo)
+        {
+            Lector? lector = await ObtenerPorIdAsync(id);
+            if (lector == null)
+            {
+                throw new KeyNotFoundException("Lector no encontrado");
+            }
+
+            return lector;
+        }
+
+        public async Task GuardarCambiosAsync()
+        {
+            await _BibliotecaDbContext.SaveChangesAsync();
         }
     }
 }
