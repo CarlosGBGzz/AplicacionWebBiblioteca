@@ -99,7 +99,7 @@ namespace BackendBiblioteca.Endpoints
             {
                 Libro libro = new(dto.Titulo, dto.Autor, dto.Anio, dto.Ejemplares);
                 await servicio.AgregarAsync(libro);
-                return Results.Created($"/api/libros{libro.Id}", libro);
+                return Results.Created($"/api/libros/{libro.Id}", servicio.ConvertirARespuestaLibro(libro));
             }
             catch(ArgumentException ex)
             {

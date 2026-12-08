@@ -61,7 +61,7 @@ PUT {{baseUrl}}/api/libros/{{libroId}}/ejemplares
 Content-Type: application/json
 
 {
-  "NuevaCantidad": 3
+  "Ejemplares": 4
 }
 
 ### Cambiar ejemplares a un valor negativo (400)
@@ -69,7 +69,7 @@ PUT {{baseUrl}}/api/libros/{{libroId}}/ejemplares
 Content-Type: application/json
 
 {
-  "NuevaCantidad": -1
+  "Ejemplares": -1
 }
 
 ### Cambiar ejemplares de libro inexistente (404)
@@ -77,7 +77,7 @@ PUT {{baseUrl}}/api/libros/9999/ejemplares
 Content-Type: application/json
 
 {
-  "NuevaCantidad": 2
+  "Ejemplares": 2
 }
 
 ### Inhabilitar libro (204, o 409 si tiene préstamos pendientes)
@@ -96,7 +96,7 @@ Content-Type: application/json
 {
   "nombre": "Ana Pérez",
   "correo": "ana@correo.com",
-  "limitePrestamos": 3
+  "limitePrestamos": 6
 }
 
 ### Crear lector sin correo ni límite
@@ -138,7 +138,7 @@ PUT {{baseUrl}}/api/lectores/{{lectorId}}/limite
 Content-Type: application/json
 
 {
-  "NuevoLimite": 4
+  "limitePrestamos": 4
 }
 
 ### Cambiar nombre
@@ -146,7 +146,7 @@ PUT {{baseUrl}}/api/lectores/{{lectorId}}/nombre
 Content-Type: application/json
 
 {
-  "NuevoNombre": "Ana María Pérez"
+  "nombre": "Ana María Pérez"
 }
 
 ### Cambiar correo
@@ -154,7 +154,7 @@ PUT {{baseUrl}}/api/lectores/{{lectorId}}/correo
 Content-Type: application/json
 
 {
-  "NuevoCorreo": "ana.nueva@correo.com"
+  "correo": "ana.nueva@correo.com"
 }
 
 ### Inhabilitar lector (204, o 409 si tiene préstamos pendientes)

@@ -1,6 +1,6 @@
 ﻿namespace BackendBiblioteca.DTOs.LectorDTO
 {
-    public record CambiarCorreo(
+    public record CambiarCorreoDTO(
         string Correo
         );
 }

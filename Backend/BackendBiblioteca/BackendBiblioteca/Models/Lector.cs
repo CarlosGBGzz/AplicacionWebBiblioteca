@@ -101,7 +101,7 @@
             }
             if (limitePrestamos <= 0)
             {
-                throw new InvalidOperationException("Limite no valido");
+                throw new ArgumentOutOfRangeException("Limite no valido");
             }
             if (ObtenerCantidadPrestamosPendientes() > limitePrestamos)
             {

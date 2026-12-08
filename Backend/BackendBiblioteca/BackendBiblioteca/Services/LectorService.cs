@@ -1,4 +1,5 @@
 ﻿using BackendBiblioteca.Data;
+using BackendBiblioteca.DTOs.LectorDTO;
 using BackendBiblioteca.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -18,14 +19,14 @@ namespace BackendBiblioteca.Services
             return await _BibliotecaDbContext.Lectores.ToListAsync();
         }
 
-        public async Task<IReadOnlyList<Lector>> ObtenerHabilitados()
+        public async Task<IReadOnlyList<Lector>> ObtenerHabilitadosAsync()
         {
             return await _BibliotecaDbContext.Lectores
                 .Where(l => l.Activo)
                 .ToListAsync();
         }
 
-        public async Task<IReadOnlyList<Lector>> ObtenerInhabilitados()
+        public async Task<IReadOnlyList<Lector>> ObtenerInhabilitadosAsync()
         {
             return await _BibliotecaDbContext.Lectores
                 .Where(l => !l.Activo)
@@ -61,7 +62,7 @@ namespace BackendBiblioteca.Services
             Lector? lector = await ObtenerPorIdAsync(id);
             if (lector == null)
             {
-                return false;
+                throw new KeyNotFoundException("Lector no encontrado");
             }
 
             lector.Habilitar();
@@ -74,7 +75,7 @@ namespace BackendBiblioteca.Services
             Lector? lector = await ObtenerPorIdConPrestamosAsync(id);
             if (lector == null)
             {
-                return false;
+                throw new KeyNotFoundException("Lector no encontrado");
             }
 
             lector.InHabilitar();
@@ -115,13 +116,39 @@ namespace BackendBiblioteca.Services
             {
                 throw new KeyNotFoundException("Lector no encontrado");
             }
-
+            lector.CambiarCorreo(correo);
+            await GuardarCambiosAsync();
             return lector;
         }
 
         public async Task GuardarCambiosAsync()
         {
             await _BibliotecaDbContext.SaveChangesAsync();
+        }
+
+        public MostrarLectorDTO MostrarLectorDTO(Lector lector)
+        {
+            return new MostrarLectorDTO(
+                lector.Id,
+                lector.Nombre,
+                lector.Correo ?? "",
+                lector.LimitePrestamos,
+                lector.ObtenerCantidadPrestamosPendientes(),
+                lector.Activo
+                );
+        }
+
+        public MostrarLectorPrestamosDTO MostrarLectorPrestamosDTO(Lector lector)
+        {
+            return new MostrarLectorPrestamosDTO(
+                lector.Id,
+                lector.Nombre,
+                lector.Correo ?? "",
+                lector.LimitePrestamos,
+                lector.ObtenerCantidadPrestamosPendientes(),
+                lector.Activo,
+                lector.Prestamos
+                );
         }
     }
 }

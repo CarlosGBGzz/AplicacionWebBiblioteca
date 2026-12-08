@@ -39,6 +39,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapLibrosEndpoints();
+app.MapLectorEndpoint();
 
 app.MapGet("/api/", () =>
 {
