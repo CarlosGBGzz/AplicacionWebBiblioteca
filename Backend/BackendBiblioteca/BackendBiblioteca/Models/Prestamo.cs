@@ -26,14 +26,14 @@
                 throw new ArgumentOutOfRangeException(nameof(lectorId), "Id del Lector no valido");
             }
 
-            if (fechaLimiteDevolucion < DateTime.Today)
+            if (fechaLimiteDevolucion < DateTime.UtcNow)
             {
                 throw new ArgumentOutOfRangeException(nameof(fechaLimiteDevolucion), "La fecha de limite de devolucion no puede ser anterior a el dia actual");
             }
 
             LibroId = libroId;
             LectorId = lectorId;
-            FechaPrestamo = DateTime.Now;
+            FechaPrestamo = DateTime.UtcNow;
             FechaLimiteDevolucion = fechaLimiteDevolucion;
         }
 
@@ -43,7 +43,7 @@
             {
                 throw new InvalidOperationException("El prestamo ya se devolvio");
             }
-            FechaDevolucion = DateTime.Now;
+            FechaDevolucion = DateTime.UtcNow;
         }
 
         public bool DevolucionEcha()
@@ -58,7 +58,7 @@
 
         public bool EstaVencido()
         {
-            if (FechaLimiteDevolucion < DateTime.Today)
+            if (FechaLimiteDevolucion < DateTime.UtcNow)
             {
                 return true;
             }
