@@ -1,5 +1,6 @@
 ﻿using BackendBiblioteca.Data;
 using BackendBiblioteca.DTOs.LectorDTO;
+using BackendBiblioteca.DTOs.PrestamoDTO;
 using BackendBiblioteca.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -148,6 +149,16 @@ namespace BackendBiblioteca.Services
                 lector.ObtenerCantidadPrestamosPendientes(),
                 lector.Activo,
                 lector.Prestamos
+                    .Select(p => new MostrarPrestamoDTO(
+                        p.LibroId,
+                        p.LectorId,
+                        p.FechaPrestamo,
+                        p.FechaLimiteDevolucion,
+                        p.FechaDevolucion,
+                        p.EstaVencido(),
+                        p.DevolucionEcha()
+                        ))
+                    .ToList()
                 );
         }
     }

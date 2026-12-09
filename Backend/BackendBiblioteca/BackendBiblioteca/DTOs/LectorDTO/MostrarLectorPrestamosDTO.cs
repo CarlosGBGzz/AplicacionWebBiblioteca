@@ -1,4 +1,5 @@
-﻿using BackendBiblioteca.Models;
+﻿using BackendBiblioteca.DTOs.PrestamoDTO;
+using BackendBiblioteca.Models;
 
 namespace BackendBiblioteca.DTOs.LectorDTO
 {
@@ -9,6 +10,6 @@ namespace BackendBiblioteca.DTOs.LectorDTO
         int LimitePrestamos,
         int PrestamosActivos,
         bool Activo,
-        List<Prestamo> Prestamos //Esta Linea se cambiara
+        List<MostrarPrestamoDTO> Prestamos
         );
 }

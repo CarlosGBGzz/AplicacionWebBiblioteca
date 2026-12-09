@@ -6,7 +6,7 @@
         int LectorId,
         DateTime FechaPrestamo,
         DateTime FechaLimiteDevolucion,
-        DateTime FechaDevolucion,
+        DateTime? FechaDevolucion,
         bool EstaVencido,
         bool DevolucionEcha
         );

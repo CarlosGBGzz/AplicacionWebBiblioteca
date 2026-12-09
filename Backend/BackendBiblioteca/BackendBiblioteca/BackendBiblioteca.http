@@ -61,7 +61,7 @@ PUT {{baseUrl}}/api/libros/{{libroId}}/ejemplares
 Content-Type: application/json
 
 {
-  "Ejemplares": 4
+  "Ejemplares": 2
 }
 
 ### Cambiar ejemplares a un valor negativo (400)
