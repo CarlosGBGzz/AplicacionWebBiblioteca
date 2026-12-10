@@ -21,6 +21,7 @@ if (string.IsNullOrWhiteSpace(conectionString))
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<LibroService>();
 builder.Services.AddScoped<LectorService>();
+builder.Services.AddScoped<PrestamoService>();
 builder.Services.AddDbContext<BibliotecaDbContext>(options =>
 {
     options.UseMySql(
@@ -40,6 +41,7 @@ app.UseHttpsRedirection();
 
 app.MapLibrosEndpoints();
 app.MapLectorEndpoint();
+app.MapPrestamoEnpoint();
 
 app.MapGet("/api/", () =>
 {

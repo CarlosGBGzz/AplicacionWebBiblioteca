@@ -36,7 +36,7 @@ namespace BackendBiblioteca.Services
         public async Task<IReadOnlyList<Prestamo>> ObtenerPendientesAsync()
         {
             return await _BibliotecaDbContext.Prestamos
-                .Where(p => !p.DevolucionEcha())
+                .Where(p => p.FechaDevolucion == null)
                 .ToListAsync();
         }
 
@@ -55,6 +55,10 @@ namespace BackendBiblioteca.Services
             {
                 throw new KeyNotFoundException("El lector no existe");
             }
+            if (!lector.Activo)
+            {
+                throw new InvalidOperationException("El Lector esta Inhabilitado");
+            }
             if (!lector.PuedeSolicitarPrestamo())
             {
                 throw new InvalidOperationException("Limite de prestamos alcanzados, El lector no puede solicitar mas prestamos");
@@ -72,6 +76,10 @@ namespace BackendBiblioteca.Services
             if (libro == null)
             {
                 throw new KeyNotFoundException("El libro no existe");
+            }
+            if (!libro.Activo)
+            {
+                throw new InvalidOperationException("El Libro esta Inhabilitado");
             }
             if (!libro.SePuedePrestar())
             {

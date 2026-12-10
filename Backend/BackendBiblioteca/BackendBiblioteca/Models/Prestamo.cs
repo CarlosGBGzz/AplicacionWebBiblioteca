@@ -30,6 +30,10 @@
             {
                 throw new ArgumentOutOfRangeException(nameof(fechaLimiteDevolucion), "La fecha de limite de devolucion no puede ser anterior a el dia actual");
             }
+            if (fechaLimiteDevolucion.Kind != DateTimeKind.Utc)
+            {
+                throw new ArgumentException("Se requiere una fecha UTC");
+            }
 
             LibroId = libroId;
             LectorId = lectorId;

@@ -173,7 +173,7 @@ Content-Type: application/json
 {
   "libroId": {{libroId}},
   "lectorId": {{lectorId}},
-  "fechaLimiteDevolucion": "2026-12-31T00:00:00"
+  "fechaLimiteDevolucion": "2026-12-31T00:00:00Z"
 }
 
 ### Crear préstamo con lector inexistente (404)
@@ -183,7 +183,7 @@ Content-Type: application/json
 {
   "libroId": {{libroId}},
   "lectorId": 9999,
-  "fechaLimiteDevolucion": "2026-12-31T00:00:00"
+  "fechaLimiteDevolucion": "2026-12-31T00:00:00Z"
 }
 
 ### Crear préstamo con libro inexistente (404)
@@ -193,7 +193,7 @@ Content-Type: application/json
 {
   "libroId": 9999,
   "lectorId": {{lectorId}},
-  "fechaLimiteDevolucion": "2026-12-31T00:00:00"
+  "fechaLimiteDevolucion": "2026-12-31T00:00:00Z"
 }
 
 ### Crear préstamo con fecha pasada (400)
@@ -203,7 +203,7 @@ Content-Type: application/json
 {
   "libroId": {{libroId}},
   "lectorId": {{lectorId}},
-  "fechaLimiteDevolucion": "2020-01-01T00:00:00"
+  "fechaLimiteDevolucion": "2020-01-01T00:00:00Z"
 }
 
 ### Listar todos los préstamos
