@@ -1,6 +1,6 @@
 ﻿namespace BackendBiblioteca.DTOs.LibroDTO
 {
-    public record LibroRespuestaDTO(
+    public record MostrarLibroDTO(
         int Id,
         string Titulo,
         string Autor,

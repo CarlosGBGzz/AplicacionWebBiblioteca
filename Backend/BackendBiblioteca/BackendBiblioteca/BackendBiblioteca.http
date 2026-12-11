@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:10000
-@libroId = 1
-@lectorId = 1
+@libroId = 2
+@lectorId = 2
 @prestamoId = 1
 
 ### ===== LIBROS =====

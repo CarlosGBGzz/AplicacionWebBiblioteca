@@ -17,19 +17,15 @@ namespace BackendBiblioteca.Services
 
         public async Task<List<Libro>> ObtenerTodosAsync()
         {
-            return await _BibliotecaDbContext.Libros.ToListAsync();
+            return await _BibliotecaDbContext.Libros
+                .Include(l => l.Prestamos)
+                .ToListAsync();
         }
 
         public async Task<Libro?> ObtenerPorIdAsync(int id)
         {
-            return await _BibliotecaDbContext.Libros.FindAsync(id);
-        }
-
-        public async Task<Libro?> ObtenerPorIdConPrestamosAsync(int id)
-        {
             return await _BibliotecaDbContext.Libros
-                .Include(l => l.Prestamos.Where(
-                    p => p.FechaDevolucion == null))
+                .Include(l => l.Prestamos)
                 .FirstOrDefaultAsync(l => l.Id == id);
         }
 
@@ -61,7 +57,7 @@ namespace BackendBiblioteca.Services
 
         public async Task<bool> InhabilitarAsync(int id)
         {
-            Libro? libro = await ObtenerPorIdConPrestamosAsync(id);
+            Libro? libro = await ObtenerPorIdAsync(id);
             if (libro == null)
             {
                 return false;
@@ -85,9 +81,9 @@ namespace BackendBiblioteca.Services
             return true;
         }
 
-        public LibroRespuestaDTO ConvertirARespuestaLibro(Libro libro)
+        public MostrarLibroDTO MostrarLibro(Libro libro)
         {
-            return new LibroRespuestaDTO(
+            return new MostrarLibroDTO(
                 libro.Id,
                 libro.Titulo,
                 libro.Autor,
@@ -97,9 +93,9 @@ namespace BackendBiblioteca.Services
                 );
         }
 
-        public LibroConDetalleRespuestaDTO ConvertirARespuestaLibroDetalle(Libro libroDetalle)
+        public MostrarLibroPrestamosDTO MostrarLibroPrestamos(Libro libroDetalle)
         {
-            return new LibroConDetalleRespuestaDTO(
+            return new MostrarLibroPrestamosDTO(
                 libroDetalle.Id,
                 libroDetalle.Titulo,
                 libroDetalle.Autor,
@@ -109,6 +105,7 @@ namespace BackendBiblioteca.Services
                 libroDetalle.Activo,
                 libroDetalle.Prestamos
                     .Select(p => new MostrarPrestamoDTO(
+                        p.Id,
                         p.LibroId,
                         p.LectorId,
                         p.FechaPrestamo,

@@ -2,6 +2,7 @@
 {
     public record MostrarPrestamoDetalleDTO(
         //Informacion del Prestamo
+        int Id,
         int LibroId,
         int LectorId,
         DateTime FechaPrestamo,

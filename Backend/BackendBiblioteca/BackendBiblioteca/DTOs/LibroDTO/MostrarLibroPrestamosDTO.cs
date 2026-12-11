@@ -3,7 +3,7 @@ using BackendBiblioteca.Models;
 
 namespace BackendBiblioteca.DTOs.LibroDTO
 {
-    public record LibroConDetalleRespuestaDTO(
+    public record MostrarLibroPrestamosDTO(
         int Id,
         string Titulo,
         string Autor,

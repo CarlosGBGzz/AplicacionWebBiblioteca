@@ -150,6 +150,7 @@ namespace BackendBiblioteca.Services
                 lector.Activo,
                 lector.Prestamos
                     .Select(p => new MostrarPrestamoDTO(
+                        p.Id,
                         p.LibroId,
                         p.LectorId,
                         p.FechaPrestamo,

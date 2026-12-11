@@ -108,6 +108,7 @@ namespace BackendBiblioteca.Services
         public MostrarPrestamoDTO MostrarPrestamoDTO(Prestamo prestamo)
         {
             return new MostrarPrestamoDTO(
+                prestamo.Id,
                 prestamo.LibroId,
                 prestamo.LectorId,
                 prestamo.FechaPrestamo,
@@ -127,6 +128,7 @@ namespace BackendBiblioteca.Services
                 );
             }
             return new MostrarPrestamoDetalleDTO(
+                prestamo.Id,
                 prestamo.LibroId,
                 prestamo.LectorId,
                 prestamo.FechaPrestamo,
