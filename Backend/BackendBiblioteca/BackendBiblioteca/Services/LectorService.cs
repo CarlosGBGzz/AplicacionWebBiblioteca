@@ -17,12 +17,15 @@ namespace BackendBiblioteca.Services
 
         public async Task<IReadOnlyList<Lector>> ObtenerTodosAsync()
         {
-            return await _BibliotecaDbContext.Lectores.ToListAsync();
+            return await _BibliotecaDbContext.Lectores
+                .Include(l => l.Prestamos)
+                .ToListAsync();
         }
 
         public async Task<IReadOnlyList<Lector>> ObtenerHabilitadosAsync()
         {
             return await _BibliotecaDbContext.Lectores
+                .Include(l => l.Prestamos)
                 .Where(l => l.Activo)
                 .ToListAsync();
         }
@@ -30,13 +33,16 @@ namespace BackendBiblioteca.Services
         public async Task<IReadOnlyList<Lector>> ObtenerInhabilitadosAsync()
         {
             return await _BibliotecaDbContext.Lectores
+                .Include(l => l.Prestamos)
                 .Where(l => !l.Activo)
                 .ToListAsync();
         }
 
         public async Task<Lector?> ObtenerPorIdAsync(int id)
         {
-            return await _BibliotecaDbContext.Lectores.FindAsync(id);
+            return await _BibliotecaDbContext.Lectores
+                .Include(l => l.Prestamos)
+                .FirstOrDefaultAsync(l => l.Id == id);
         }
 
         public async Task<Lector?> ObtenerPorIdConPrestamosAsync(int id)
