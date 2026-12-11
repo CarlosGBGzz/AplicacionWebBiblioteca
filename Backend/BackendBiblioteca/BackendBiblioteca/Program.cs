@@ -37,15 +37,15 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseHttpsRedirection();
 
 app.MapLibrosEndpoints();
 app.MapLectorEndpoint();
 app.MapPrestamoEnpoint();
 
-app.MapGet("/api/", () =>
-{
-    return Results.Ok("Hola mundo");
-});
+app.MapFallbackToFile("index.html");
 
 app.Run();
