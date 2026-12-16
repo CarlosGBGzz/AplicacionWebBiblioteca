@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { agregarLector } from "../Services/LectorService"
+import { agregarLector } from "../../Services/LectorService"
 
 const FormNuevoLector = ({ActualizarLectores}) => {
     const [nombre, setNombre] = useState("")
