@@ -42,7 +42,7 @@ const LectorMainPage = () => {
                 <LectorMainCard lector={lector}/>
             </div>
             <div className={`PrestamosLectorMainPage`}>
-                <h3><Prestamos></Prestamos></h3>
+                <h3>Prestamos</h3>
                 {lector.prestamos.map(prestamo => (
                     <div key={prestamo.id}>
                         <p>{prestamo.id}</p>
