@@ -1,12 +1,14 @@
 import { useEffect ,  useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import { obtenerLectoresPorId } from "../Services/LectorService"
+import { ObtenerLectoresPorId } from "../Services/LectorService"
 
 const LectorMainCard = ({lector}) => {
+    let correo = lector.correo === "" ? "No hay Correo Registrado" : lector.correo
+
     return (
         <>
             <h1>{lector.nombre}</h1>
-            <h2>Correo: {lector.correo}</h2>
+            <h2>Correo: {correo}</h2>
             <p>Limite de prestamos: {lector.limitePrestamos}</p>
             <p>PrestamosActivos: {lector.prestamosActivos}</p>
         </>
@@ -19,7 +21,7 @@ const LectorMainPage = () => {
     const navigate = useNavigate()
     
     useEffect(() => {
-        obtenerLectoresPorId(id)
+        ObtenerLectoresPorId(id)
             .then( response => {
                 setLector(response.data)
             })

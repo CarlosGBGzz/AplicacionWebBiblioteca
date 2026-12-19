@@ -1,30 +1,26 @@
 import api from "./api";
 
 // Metodos Get
-export const obtenerLectores = () => {
+export const ObtenerLectores = () => {
     return api.get("/lectores")
 }
 
-export const obtenerLectoresHabilitados = () => {
+export const ObtenerLectoresHabilitados = () => {
     return api.get("/lectores/habilitados")
 }
 
-export const obtenerLectoresInhabilitados = () => {
+export const ObtenerLectoresInhabilitados = () => {
     return api.get("/lectores/inhabilitados")
 }
 
-export const obtenerLectoresPorId = (id) => {
+export const ObtenerLectoresPorId = (id) => {
     return api.get(`/lectores/${id}`)
-}
-
-export const obtenerLectorPorIdConPrestamos = (id) => {
-    return api.get(`/lectores/${id}/prestamos`)
 }
 
 
 //Metodos Post
 
-export const agregarLector = (nuevoLector) => {
+export const AgregarLector = (nuevoLector) => {
     return api.post("/lectores", nuevoLector)
 }
 

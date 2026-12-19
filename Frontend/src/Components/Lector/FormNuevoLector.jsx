@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { agregarLector } from "../../Services/LectorService"
+import { AgregarLector } from "../../Services/LectorService"
 
 const FormNuevoLector = ({ActualizarLectores}) => {
     const [nombre, setNombre] = useState("")
@@ -37,7 +37,7 @@ const FormNuevoLector = ({ActualizarLectores}) => {
 
         setCargando(true);
 
-        agregarLector(nuevoLector)
+        AgregarLector(nuevoLector)
             .then(response => {
                 ActualizarLectores();
 

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { obtenerLectores } from "../Services/LectorService";
+import { ObtenerLectores } from "../Services/LectorService";
 import FormNuevoLector from "../Components/Lector/FormNuevoLector";
 import ListarLectores from "../Components/Lector/ListarLectores";
 
@@ -8,7 +8,7 @@ const Inicio = () => {
     const [lectores, setLectores] = useState([])
 
     useEffect(() => {
-        obtenerLectores()
+        ObtenerLectores()
             .then(response => {
                 console.log(response.data)
                 setLectores(response.data)
@@ -19,7 +19,7 @@ const Inicio = () => {
     },[])
 
     const ActualizarLectores = () => {
-        obtenerLectores()
+        ObtenerLectores()
             .then(response => {
                 setLectores(response.data);
             })
