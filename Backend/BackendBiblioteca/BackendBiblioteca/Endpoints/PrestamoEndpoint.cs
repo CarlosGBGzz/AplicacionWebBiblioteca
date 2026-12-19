@@ -14,6 +14,8 @@ namespace BackendBiblioteca.Endpoints
             group.MapGet("/", ObtenerTodos);
             group.MapGet("/pendientes", ObtenerPendientes);
             group.MapGet("/{id:int}", ObtenerPorId);
+            group.MapGet("/libro/{idLibro:int}", ObtenerPrestamosLibro);
+            group.MapGet("/lector/{idLector:int}", ObtenerPrestamosLector);
 
             // Metodos Post
             group.MapPost("/", Agregar);
@@ -43,6 +45,18 @@ namespace BackendBiblioteca.Endpoints
             }
 
             return Results.Ok(servicio.MostrarPrestamoDetalleDTO(prestamo));
+        }
+
+        public static async Task<IResult> ObtenerPrestamosLibro(PrestamoService servicio, int idLibro)
+        {
+            var prestamos = await servicio.ObtenerPrestamosDeLibro(idLibro);
+            return Results.Ok(prestamos.Select(p => servicio.MostrarPrestamoDetalleDTO(p)).ToList());
+        }
+
+        public static async Task<IResult> ObtenerPrestamosLector (PrestamoService servicio, int idLector)
+        {
+            var prestamos = await servicio.ObtenerPrestamosDeLector(idLector);
+            return Results.Ok(prestamos.Select(p => servicio.MostrarPrestamoDetalleDTO(p)).ToList());
         }
 
         public static async Task<IResult> Agregar(PrestamoService servicio, CrearPrestamoDTO dto)

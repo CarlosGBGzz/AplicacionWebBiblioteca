@@ -1,6 +1,6 @@
 import { useEffect ,  useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import { obtenerLectorPorIdConPrestamos } from "../Services/LectorService"
+import { obtenerLectoresPorId } from "../Services/LectorService"
 
 const LectorMainCard = ({lector}) => {
     return (
@@ -19,17 +19,9 @@ const LectorMainPage = () => {
     const navigate = useNavigate()
     
     useEffect(() => {
-        if (!id) return
-
-        obtenerLectorPorIdConPrestamos(id)
-            .then(response => {
+        obtenerLectoresPorId(id)
+            .then( response => {
                 setLector(response.data)
-                console.log(response.data)
-            })
-            .catch(error => {
-                console.error(error)
-                alert("Lector no encontrado")
-                navigate('/')
             })
     },[id , navigate])
 
@@ -40,14 +32,6 @@ const LectorMainPage = () => {
         <>
             <div className={`LectorMainPage ${lector.activo ? "LectorActivo" : "LectorInactivo"}`} >
                 <LectorMainCard lector={lector}/>
-            </div>
-            <div className={`PrestamosLectorMainPage`}>
-                <h3>Prestamos</h3>
-                {lector.prestamos.map(prestamo => (
-                    <div key={prestamo.id}>
-                        <p>{prestamo.id}</p>
-                    </div>
-                ))}
             </div>
         </>
     )

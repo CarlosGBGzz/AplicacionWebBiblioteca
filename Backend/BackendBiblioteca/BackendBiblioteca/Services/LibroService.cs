@@ -102,19 +102,7 @@ namespace BackendBiblioteca.Services
                 libroDetalle.Anio,
                 libroDetalle.Ejemplares,
                 libroDetalle.ObtenerCantidadEjemplaresDisponibles(),
-                libroDetalle.Activo,
-                libroDetalle.Prestamos
-                    .Select(p => new MostrarPrestamoDTO(
-                        p.Id,
-                        p.LibroId,
-                        p.LectorId,
-                        p.FechaPrestamo,
-                        p.FechaLimiteDevolucion,
-                        p.FechaDevolucion,
-                        p.EstaVencido(),
-                        p.DevolucionEcha()
-                        ))
-                    .ToList()
+                libroDetalle.Activo
                 );
         }
     }

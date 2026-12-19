@@ -10,7 +10,6 @@ namespace BackendBiblioteca.DTOs.LibroDTO
         int anio,
         int Ejemplares,
         int Disponibles,
-        bool Activo,
-        List<MostrarPrestamoDTO> Prestamos
+        bool Activo
         );
 }

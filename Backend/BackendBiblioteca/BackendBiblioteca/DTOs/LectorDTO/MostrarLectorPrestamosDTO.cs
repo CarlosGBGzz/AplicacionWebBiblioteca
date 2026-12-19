@@ -9,7 +9,6 @@ namespace BackendBiblioteca.DTOs.LectorDTO
         string Correo,
         int LimitePrestamos,
         int PrestamosActivos,
-        bool Activo,
-        List<MostrarPrestamoDTO> Prestamos
+        bool Activo
         );
 }

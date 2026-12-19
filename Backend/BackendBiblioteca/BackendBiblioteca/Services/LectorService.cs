@@ -144,29 +144,5 @@ namespace BackendBiblioteca.Services
                 lector.Activo
                 );
         }
-
-        public MostrarLectorPrestamosDTO MostrarLectorPrestamosDTO(Lector lector)
-        {
-            return new MostrarLectorPrestamosDTO(
-                lector.Id,
-                lector.Nombre,
-                lector.Correo ?? "",
-                lector.LimitePrestamos,
-                lector.ObtenerCantidadPrestamosPendientes(),
-                lector.Activo,
-                lector.Prestamos
-                    .Select(p => new MostrarPrestamoDTO(
-                        p.Id,
-                        p.LibroId,
-                        p.LectorId,
-                        p.FechaPrestamo,
-                        p.FechaLimiteDevolucion,
-                        p.FechaDevolucion,
-                        p.EstaVencido(),
-                        p.DevolucionEcha()
-                        ))
-                    .ToList()
-                );
-        }
     }
 }

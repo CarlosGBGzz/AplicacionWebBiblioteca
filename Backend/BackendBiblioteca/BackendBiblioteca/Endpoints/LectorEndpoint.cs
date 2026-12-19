@@ -16,7 +16,6 @@ namespace BackendBiblioteca.Endpoints
             group.MapGet("/habilitados", ObtenerHabilitados);
             group.MapGet("/inhabilitados", ObtenerInhabilitados);
             group.MapGet("/{id:int}", ObtenerPorId);
-            group.MapGet("/{id:int}/prestamos", ObtenerPorIdConPrestamos);
 
             //Post
             group.MapPost("/", CrearLector);
@@ -57,17 +56,6 @@ namespace BackendBiblioteca.Endpoints
             }
 
             return Results.Ok(servicio.MostrarLectorDTO(lector));
-        }
-
-        public static async Task<IResult> ObtenerPorIdConPrestamos(LectorService servicio, int id)
-        {
-            Lector? lector = await servicio.ObtenerPorIdConPrestamosAsync(id);
-            if (lector == null)
-            {
-                return Results.NotFound(new { error = "Lector no encontrado" });
-            }
-
-            return Results.Ok(servicio.MostrarLectorPrestamosDTO(lector));
         }
 
         public static async Task<IResult> CrearLector(LectorService servicio, CrearLectorDTO dto)

@@ -105,6 +105,24 @@ namespace BackendBiblioteca.Services
             return prestamo;
         }
 
+        public async Task<IReadOnlyList<Prestamo>> ObtenerPrestamosDeLector(int idLector)
+        {
+            return await _BibliotecaDbContext.Prestamos
+                .Include(p => p.Lector)
+                .Include(p => p.Libro)
+                .Where(p => p.LectorId == idLector)
+                .ToListAsync();
+        }
+
+        public async Task<IReadOnlyList<Prestamo>> ObtenerPrestamosDeLibro(int idLibro)
+        {
+            return await _BibliotecaDbContext.Prestamos
+                .Include(p => p.Lector)
+                .Include(p => p.Libro)
+                .Where(p => p.LibroId == idLibro)
+                .ToListAsync();
+        }
+
         public MostrarPrestamoDTO MostrarPrestamoDTO(Prestamo prestamo)
         {
             return new MostrarPrestamoDTO(
